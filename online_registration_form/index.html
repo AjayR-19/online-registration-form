@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Registration Form</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <main class="page">
+    <section class="form-card">
+      <div class="form-heading">
+        <span class="eyebrow">APPLICATION PORTAL</span>
+        <h1>Online Registration</h1>
+        <p>Enter your details below to complete your application.</p>
+      </div>
+
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+
+      <form id="registrationForm" novalidate>
+        <div class="section-title">Personal information</div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="full_name">Full name <span>*</span></label>
+            <input type="text" id="full_name" name="full_name" placeholder="Enter your full name" required>
+          </div>
+          <div class="field">
+            <label for="dob">Date of birth <span>*</span></label>
+            <input type="date" id="dob" name="dob" required>
+          </div>
+          <div class="field">
+            <label for="email">Email address <span>*</span></label>
+            <input type="email" id="email" name="email" placeholder="name@example.com" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number <span>*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" maxlength="10" required>
+          </div>
+          <div class="field">
+            <label for="gender">Gender <span>*</span></label>
+            <select id="gender" name="gender" required>
+              <option value="">Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="course">Course / program <span>*</span></label>
+            <select id="course" name="course" required>
+              <option value="">Select a program</option>
+              <option>B.E. / B.Tech</option>
+              <option>B.Sc.</option>
+              <option>BCA</option>
+              <option>MCA</option>
+              <option>MBA</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="address">Address <span>*</span></label>
+            <textarea id="address" name="address" rows="3" placeholder="Enter your full address" required></textarea>
+          </div>
+        </div>
+
+        <div class="section-title second">Application details</div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="qualification">Highest qualification <span>*</span></label>
+            <input type="text" id="qualification" name="qualification" placeholder="e.g. PUC / 12th / Diploma" required>
+          </div>
+          <div class="field">
+            <label for="year">Year of passing <span>*</span></label>
+            <input type="number" id="year" name="year" min="1950" max="2099" placeholder="e.g. 2026" required>
+          </div>
+          <div class="field full">
+            <label for="comments">Additional information</label>
+            <textarea id="comments" name="comments" rows="3" placeholder="Any additional information (optional)"></textarea>
+          </div>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="agree" name="agree" value="yes" required>
+          <span>I confirm that the information provided is accurate. <b>*</b></span>
+        </label>
+
+        <button type="submit" id="submitBtn">Submit application <span aria-hidden="true">→</span></button>
+        <p class="required-note">Fields marked with * are required.</p>
+      </form>
+    </section>
+
+    <section id="result" class="result-card" hidden>
+      <div class="success-icon">✓</div>
+      <span class="eyebrow">SUBMISSION SUCCESSFUL</span>
+      <h2>Application received!</h2>
+      <p class="result-intro">Your submitted information is displayed below.</p>
+      <div id="resultDetails" class="details-grid"></div>
+      <button type="button" id="newApplication" class="secondary-btn">Submit another application</button>
+    </section>
+    <footer>Online Registration Portal · Demonstration project</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
